@@ -1,0 +1,2 @@
+INSERT INTO games (title, platform, genre, game_status, backlog_priority, date_added) VALUES ('Legend of Zelda', 'PC', 'RPG', 'BACKLOG', 'HIGH', '2025-12-19' );
+INSERT INTO games (title, platform, genre, game_status, backlog_priority, date_added) VALUES ('Yakuza 2', 'Switch', 'Action', 'PLAYING', 'MEDIUM', '2025-12-20' );
