@@ -45,6 +45,7 @@ public class Game {
     private BacklogPriority backlogPriority;
 
     @Column(nullable = false)
+    @CreationTimestamp
     private LocalDate dateAdded;
 
     @CreationTimestamp
