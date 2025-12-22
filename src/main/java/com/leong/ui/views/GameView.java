@@ -8,6 +8,7 @@ import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.component.grid.contextmenu.GridContextMenu;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -24,6 +25,7 @@ public class GameView extends VerticalLayout {
     private Dialog add_game_dialog;
     private GameForm gameForm;
     private Grid<Game> gameGrid;
+    private GridContextMenu<Game> gameGridContextMenu;
 
 
     public GameView(GameService gameService) {
@@ -53,7 +55,22 @@ public class GameView extends VerticalLayout {
         gameGrid.addColumn(Game::getBacklogPriority).setHeader("Backlog Priority");
         List<Game> games = gameService.findAll();
         gameGrid.setItems(games);
+
+        gameGridContextMenu = gameGrid.addContextMenu();
+        gameGridContextMenu.addItem("Edit Game",
+                event -> {
+               Game game =  event.getItem().orElse(null);
+               gameForm.setGame(game);
+               add_game_dialog.open();
+        });
+        gameGridContextMenu.addItem("Delete Game", event -> {
+
+        });
+
         this.add(gameGrid);
+
+
+
     }
 
     private void configureToolbar(){

@@ -16,19 +16,21 @@ import com.vaadin.flow.data.binder.Binder;
 public class GameForm extends FormLayout {
     TextField titleField;
     ComboBox<Platform> platformCombo;
-    TextField genreCombo;
+    TextField genreField;
     // TO-DO: coverImage URL
     // TO-DO: steamAppID
     ComboBox<GameStatus>  gameStatusCombo;
     ComboBox<BacklogPriority> backlogPriorityCombo;
     private Binder<Game> binder;
     Button save_button;
-    Button cancel_button;
 
     public GameForm() {
         titleField = new TextField("Title");
+
         platformCombo = new ComboBox<>("Platform");
         platformCombo.setItems(Platform.values());
+
+        genreField = new TextField("Genre");
 
         gameStatusCombo = new ComboBox<>("Game Status");
         gameStatusCombo.setItems(GameStatus.values());
@@ -38,9 +40,7 @@ public class GameForm extends FormLayout {
         save_button = new Button("Save");
         save_button.addClickListener(e -> handleSave());
 
-        cancel_button = new Button("Cancel");
-
-        add(titleField, platformCombo, gameStatusCombo, backlogPriorityCombo,  save_button, cancel_button);
+        add(titleField, platformCombo, genreField, gameStatusCombo, backlogPriorityCombo,  save_button);
         configureBinder();
 
     }
@@ -53,6 +53,9 @@ public class GameForm extends FormLayout {
         binder.forField(platformCombo)
                 .asRequired("Every game must have a platform!")
                 .bind(Game::getPlatform, Game::setPlatform);
+        binder.forField(genreField)
+                .asRequired("Every game must have a genre!")
+                .bind(Game::getGenre, Game::setGenre);
         binder.forField(gameStatusCombo)
                 .asRequired("Every game must have a gameStatus!")
                 .bind(Game::getGameStatus, Game::setGameStatus);
