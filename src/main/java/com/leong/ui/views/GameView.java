@@ -5,6 +5,7 @@ import com.leong.events.SaveEvent;
 import com.leong.service.GameService;
 import com.leong.ui.views.components.DeleteForm;
 import com.leong.ui.views.components.GameForm;
+import com.leong.ui.views.components.MainLayout;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -21,7 +22,7 @@ import com.vaadin.flow.router.Route;
 
 import java.util.List;
 
-@Route("")
+@Route(value = "gameList", layout = MainLayout.class)
 @PageTitle("Game View")
 public class GameView extends VerticalLayout {
     private final GameService gameService;
