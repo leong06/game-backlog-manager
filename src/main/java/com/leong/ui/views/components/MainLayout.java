@@ -1,7 +1,6 @@
 package com.leong.ui.views.components;
 
-import com.leong.ui.views.DashboardView;
-import com.leong.ui.views.GameView;
+import com.leong.ui.views.*;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.html.H1;
@@ -34,10 +33,15 @@ public class MainLayout extends AppLayout {
 
         SideNavItem dashboardLink = new SideNavItem("Dashboard",
                 DashboardView.class, VaadinIcon.DASHBOARD.create());
-        SideNavItem inboxLink = new SideNavItem("Game List", GameView.class,
+        SideNavItem gameListLink = new SideNavItem("Game List", GameView.class,
                 VaadinIcon.LINES_LIST.create());
+        SideNavItem sessionsLink = new SideNavItem("Sessions", SessionView.class, VaadinIcon.TIMER.create());
+        SideNavItem reviewsLink = new SideNavItem("Reviews", ReviewView.class, VaadinIcon.STAR.create());
+        SideNavItem logsLink = new SideNavItem("Logs", LogView.class, VaadinIcon.BOOKMARK.create());
+        SideNavItem settingsLink = new SideNavItem("Settings", SettingsView.class, VaadinIcon.COG.create());
+        SideNavItem aboutLink = new SideNavItem("About", AboutView.class, VaadinIcon.INFO.create());
 
-        sideNav.addItem(dashboardLink, inboxLink);
+        sideNav.addItem(dashboardLink, gameListLink, sessionsLink, reviewsLink, logsLink, settingsLink, aboutLink);
 
     }
 
