@@ -23,7 +23,7 @@ import com.vaadin.flow.router.Route;
 import java.util.List;
 
 @Route(value = "gameList", layout = MainLayout.class)
-@PageTitle("Game View")
+@PageTitle("Game List")
 public class GameView extends VerticalLayout {
     private final GameService gameService;
     private Button save_button;
@@ -95,7 +95,7 @@ public class GameView extends VerticalLayout {
     }
 
     private void configureToolbar(){
-        add(new H1("Game View"));
+        add(new H1("Game List"));
         grid_search = new TextField("Filter game");
         grid_search.setValueChangeMode(ValueChangeMode.EAGER); // Updates the grid without the user hitting enter
         grid_search.addValueChangeListener(event -> {
