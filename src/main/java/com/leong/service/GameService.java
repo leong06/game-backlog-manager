@@ -16,7 +16,7 @@ public class GameService {
         return gameRepository.findAll();
     }
 
-    public Game findById(Integer id) {
+    public Game findById(Long id) {
         return gameRepository.findById(id).orElse(null);
     }
 
@@ -24,8 +24,12 @@ public class GameService {
         return gameRepository.save(game);
     }
 
-    public void deleteById(Integer id) {
+    public void deleteById(Long id) {
         gameRepository.deleteById(id);
+    }
+
+    public List<Game> findByTitleContainingIgnoreCase(String title) {
+        return gameRepository.findByTitleContainingIgnoreCase(title);
     }
 
 

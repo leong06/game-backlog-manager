@@ -3,6 +3,7 @@ package com.leong.ui.views;
 import com.leong.entity.Game;
 import com.leong.events.SaveEvent;
 import com.leong.service.GameService;
+import com.leong.ui.views.components.DeleteForm;
 import com.leong.ui.views.components.GameForm;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.button.Button;
@@ -10,8 +11,11 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.contextmenu.GridContextMenu;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
@@ -22,8 +26,11 @@ import java.util.List;
 public class GameView extends VerticalLayout {
     private final GameService gameService;
     private Button save_button;
+    private TextField grid_search;
     private Dialog add_game_dialog;
+    private Dialog delete_game_dialog;
     private GameForm gameForm;
+    private DeleteForm deleteForm; // TO-DO: refactor this to confirm dialog
     private Grid<Game> gameGrid;
     private GridContextMenu<Game> gameGridContextMenu;
 
@@ -31,7 +38,8 @@ public class GameView extends VerticalLayout {
     public GameView(GameService gameService) {
         this.gameService = gameService;
         this.gameForm = new GameForm();
-
+        this.deleteForm = new DeleteForm();
+        // Handle game saving
         gameForm.addSaveListener(saveEvent -> {
            Game game = saveEvent.getGame();
            gameService.save(game);
@@ -39,10 +47,19 @@ public class GameView extends VerticalLayout {
            Notification.show("Game successfully saved!");
            gameGrid.setItems(gameService.findAll());
         });
+        // Handle game deletion
+        deleteForm.addDeleteListener(deleteEvent -> {
+            Game game = deleteEvent.getGame();
+            gameService.deleteById(game.getId());
+            delete_game_dialog.close();
+            Notification.show("Game successfully deleted!");
+            gameGrid.setItems(gameService.findAll());
+        });
 
         configureToolbar();
         configureGrid();
         configureAddDialog();
+        configureDeleteDialog();
 
     }
 
@@ -64,7 +81,10 @@ public class GameView extends VerticalLayout {
                add_game_dialog.open();
         });
         gameGridContextMenu.addItem("Delete Game", event -> {
-
+                    // Open up delete_game_dialog
+            deleteForm.setGame(event.getItem().orElse(null));
+            delete_game_dialog.open();
+                    // Remove the game from the database --> get the ID of the row where the user clicked
         });
 
         this.add(gameGrid);
@@ -75,12 +95,20 @@ public class GameView extends VerticalLayout {
 
     private void configureToolbar(){
         add(new H1("Game View"));
+        grid_search = new TextField("Filter game");
+        grid_search.setValueChangeMode(ValueChangeMode.EAGER); // Updates the grid without the user hitting enter
+        grid_search.addValueChangeListener(event -> {
+           String search = event.getValue();
+           gameGrid.setItems(gameService.findByTitleContainingIgnoreCase(search));
+
+        });
+
         save_button = new Button("Add new game");
         save_button.addClickListener(e -> {
             gameForm.setGame(new Game());
             add_game_dialog.open();
         });
-        this.add(save_button);
+        this.add(save_button, grid_search);
     }
 
     private void configureAddDialog(){
@@ -88,6 +116,14 @@ public class GameView extends VerticalLayout {
         add_game_dialog.setHeaderTitle("Add New Game");
         add_game_dialog.add(gameForm);
         this.add(add_game_dialog);
+    }
+
+    private void configureDeleteDialog(){
+        delete_game_dialog = new Dialog();
+        delete_game_dialog.setHeaderTitle("Delete Game");
+        delete_game_dialog.add(new H3("Are you sure you want to delete this game?"));
+        delete_game_dialog.add(deleteForm);
+        this.add(delete_game_dialog);
     }
 
 
