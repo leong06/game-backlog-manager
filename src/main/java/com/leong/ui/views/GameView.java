@@ -87,6 +87,11 @@ public class GameView extends VerticalLayout {
             delete_game_dialog.open();
                     // Remove the game from the database --> get the ID of the row where the user clicked
         });
+        gameGridContextMenu.addItem("View details", event -> {
+            Game game = event.getItem().orElse(null);
+            Long gameId = game.getId();
+            this.getUI().ifPresent(ui -> ui.navigate("game/" + gameId));
+        });
 
         this.add(gameGrid);
 
