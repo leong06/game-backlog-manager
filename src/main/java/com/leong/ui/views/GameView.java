@@ -89,6 +89,7 @@ public class GameView extends VerticalLayout {
         });
         gameGridContextMenu.addItem("View details", event -> {
             Game game = event.getItem().orElse(null);
+            assert game != null;
             Long gameId = game.getId();
             this.getUI().ifPresent(ui -> ui.navigate("game/" + gameId));
         });
