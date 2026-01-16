@@ -10,6 +10,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -23,6 +24,8 @@ import com.vaadin.flow.router.Route;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 @Route(value = "sessions", layout = MainLayout.class)
 @PageTitle("Sessions")
@@ -37,6 +40,7 @@ public class SessionView extends VerticalLayout {
     ComboBox<Game> games;
     Span timerLabel;
     LocalDateTime startTime;
+    Grid<GamingSession> sessionGrid;
 
 
     public SessionView(GameService gameService, GamingSessionService sessionService){
@@ -47,6 +51,7 @@ public class SessionView extends VerticalLayout {
         add(new H1("Sessions"));
         setToolbar();
         configureSessionDialog();
+        configureGrid();
     }
 
     private void setToolbar(){
@@ -90,6 +95,23 @@ public class SessionView extends VerticalLayout {
         });
 
     }
+
+    private void configureGrid(){
+        sessionGrid = new Grid<>(GamingSession.class, false);
+
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+        sessionGrid.addColumn(session -> session.getGame() != null ? session.getGame().getTitle() : "Unknown").setHeader("Game");
+        sessionGrid.addColumn(session -> session.getStartTime().format(dateTimeFormatter)).setHeader("Start Time");
+        sessionGrid.addColumn(session -> session.getEndTime().format(dateTimeFormatter)).setHeader("End Time");
+        sessionGrid.addColumn(session -> session.getDurationMinutes() + " minutes").setHeader("Duration");
+
+        List<GamingSession> sessions = sessionService.findAll();
+        sessionGrid.setItems(sessions);
+
+        this.add(sessionGrid);
+    }
+
 
     private void updateTimer() {
         if (startTime != null) {
