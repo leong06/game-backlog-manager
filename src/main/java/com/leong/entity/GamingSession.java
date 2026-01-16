@@ -9,13 +9,13 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "gaming_sessions")
+@Getter
+@Setter
 public class GamingSession {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long session_id;
 
-    @Getter
-    @Setter
     @ManyToOne
     @JoinColumn(name = "gameId")
     private Game game;
