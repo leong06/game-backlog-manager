@@ -19,6 +19,8 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 
@@ -26,14 +28,16 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Map;
 
 @Route(value = "sessions", layout = MainLayout.class)
 @PageTitle("Sessions")
-public class SessionView extends VerticalLayout {
+public class SessionView extends VerticalLayout implements BeforeEnterObserver {
     private final GameService gameService;
     private final GamingSessionService sessionService;
 
     Button startSession;
+    Button manualSession;
     Button dialogStartSession;
     Button dialogStopSession;
     Dialog sessionDialog;
@@ -54,9 +58,14 @@ public class SessionView extends VerticalLayout {
         configureGrid();
     }
 
+
+
+
     private void setToolbar(){
         startSession = new Button("New Session", new Icon(VaadinIcon.PLUS));
         startSession.addClickListener(e -> sessionDialog.open());
+
+        manualSession = new Button("Manual Session", new Icon(VaadinIcon.ADJUST));
 
         HorizontalLayout toolbar = new HorizontalLayout(startSession);
 
@@ -163,5 +172,22 @@ public class SessionView extends VerticalLayout {
     }
 
 
+    @Override
+    public void beforeEnter(BeforeEnterEvent beforeEnterEvent) {
+        Map<String, List<String>> params = beforeEnterEvent.getLocation().getQueryParameters().getParameters();
 
+        if (params.containsKey("gameId")) {
+            params.get("gameId").stream().findFirst().ifPresent(id -> {
+                try {
+                    Long gameId = Long.parseLong(id);
+                    Game game = gameService.findById(gameId);
+                    if (game != null) {
+                        games.setValue(game);
+                        sessionDialog.open();
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            });
+        }
+    }
 }

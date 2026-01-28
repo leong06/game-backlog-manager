@@ -2,9 +2,11 @@ package com.leong.ui.views;
 
 import com.leong.entity.Game;
 import com.leong.service.GameService;
+import com.leong.service.IGDBService;
 import com.leong.ui.views.components.MainLayout;
 import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEvent;
 import com.vaadin.flow.router.HasUrlParameter;
@@ -13,6 +15,7 @@ import com.vaadin.flow.router.Route;
 @Route(value = "game", layout = MainLayout.class)
 public class GameDetailView extends VerticalLayout implements HasUrlParameter<Long> {
 
+    private final IGDBService iGDBService;
     Long gameId;
     H1 idDisplay = new H1(); // Only for testing purposes, will remove later
     private final GameService gameService;
@@ -45,10 +48,11 @@ public class GameDetailView extends VerticalLayout implements HasUrlParameter<Lo
 
     }
 
-    public GameDetailView(GameService gameService){
+    public GameDetailView(GameService gameService, IGDBService iGDBService){
         this.gameService = gameService;
         add(new H1("Game Detail View"));
         add(idDisplay);
+        this.iGDBService = iGDBService;
     }
 
     private void updateUI(){
@@ -58,11 +62,13 @@ public class GameDetailView extends VerticalLayout implements HasUrlParameter<Lo
     }
 
     private void setContent(){
-        add(new Text("Title: "+ game.getTitle()));
-        add(new Text("Genre: "+ game.getGenre()));
-        add(new Text("Platform: "+ game.getPlatform()));
-        add(new Text("Status: "+ game.getGameStatus()));
-        add(new Text("Backlog Priority: "+ game.getBacklogPriority()));
+        add(new Span("Title: "+ game.getTitle() + "\n"));
+        add(new Span("Genre: " + iGDBService.getGenre(game.getTitle()) + "\n"));
+        add(new Span("Platform: "+ game.getPlatform() + "\n"));
+        add(new Span("Status: "+ game.getGameStatus() + "\n"));
+        add(new Span("Backlog Priority: "+ game.getBacklogPriority() + "\n"));
+        add(new Span("Time to beat: " + iGDBService.getCompetionTime(game.getTitle()) + " hours"));
+
     }
 
 

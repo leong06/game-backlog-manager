@@ -18,9 +18,11 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.PageTitle;
+import com.vaadin.flow.router.QueryParameters;
 import com.vaadin.flow.router.Route;
 
 import java.util.List;
+import java.util.Map;
 
 @Route(value = "gameList", layout = MainLayout.class)
 @PageTitle("Game List")
@@ -93,6 +95,13 @@ public class GameView extends VerticalLayout {
             Long gameId = game.getId();
             this.getUI().ifPresent(ui -> ui.navigate("game/" + gameId));
         });
+
+        gameGridContextMenu.addItem("Log a session", event -> {
+            // TO-DO: implement this
+            // Game ID gets copied -> SessionView opens up with the dialog already open and the game already selected from the ComboBox
+            event.getItem().ifPresent(game -> this.getUI().ifPresent(ui -> ui.navigate("sessions", QueryParameters.simple(Map.of("gameId", game.getId().toString())))));
+        });
+
 
         this.add(gameGrid);
 
